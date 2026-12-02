@@ -32,6 +32,39 @@ Prices are in Bangladeshi taka (BDT, ৳). The newest prices are always on kotop
 | `data/price_history.csv` | model, shop and day | last 31 days; see the variant note below |
 | `releases/YYYY-MM/` | | each month's three files, kept unchanged |
 
+## Columns
+
+| Column | Type | Meaning |
+|---|---|---|
+| `snapshot_date` | datetime | Day of the snapshot, Dhaka time |
+| `date` | datetime | Day of the price, Dhaka time |
+| `category` | string | laptop, phone or tablet |
+| `brand` | string | Maker, e.g. Lenovo, Samsung |
+| `model` | string | Model name as kotoporbe.com shows it |
+| `slug` | string | KotoPorbe's model id; joins the three files |
+| `kotoporbe_url` | string | The model's page on kotoporbe.com, with today's prices |
+| `lowest_price_bdt` | integer | Lowest in-stock, fresh, plausible price in taka |
+| `highest_price_bdt` | integer | Highest in-stock, fresh price in taka |
+| `shops_in_stock` | integer | Shops with it in stock at a fresh price |
+| `cheapest_at` | string | Shop(s) charging the lowest price, separated by ';' |
+| `last_checked_utc` | datetime | Newest check of any listing of this model, UTC |
+| `processor` | string | Processor (laptops) or chipset (phones, tablets) |
+| `ram` | string | RAM as listed, e.g. '16 GB DDR5' |
+| `storage` | string | Storage as listed, e.g. '512 GB NVMe SSD' |
+| `display_inch` | number | Screen size in inches |
+| `graphics` | string | Graphics (laptops) |
+| `battery_mah` | integer | Battery capacity in mAh (phones, tablets) |
+| `shop_id` | string | Shop id, e.g. startech, ryans |
+| `shop_name` | string | Shop name |
+| `listing_title` | string | The shop's own product title |
+| `variant_ram` | string | RAM of this listing's variant, when the shop states it |
+| `variant_storage` | string | Storage of this listing's variant, when the shop states it |
+| `price_bdt` | integer | Price in Bangladeshi taka |
+| `in_stock` | boolean | The shop showed it as in stock |
+| `counts_for_lowest` | boolean | In stock, fresh and plausible: used for the lowest price |
+| `checked_at_utc` | datetime | When this listing was read, UTC |
+| `shop_url` | string | The listing on the shop's website |
+
 ## How the numbers are made
 
 - **Same rules as the site.** A model is in `models.csv` only if kotoporbe.com lists it: at least
